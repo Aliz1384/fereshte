@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>برای فرشته کوچولوم</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    font-family: "Vazir", sans-serif;
+    background: linear-gradient(180deg, #ffe6f3, #ffd4ed);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* پارتیکل‌های قلبی */
+  .heart {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    background: #ff7ebd;
+    transform: rotate(45deg);
+    opacity: 0.7;
+    animation: floatUp 5s linear infinite;
+  }
+  .heart:before, .heart:after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: #ff7ebd;
+    position: absolute;
+    border-radius: 50%;
+  }
+  .heart:before { top: -7px; left: 0; }
+  .heart:after { left: -7px; top: 0; }
+
+  @keyframes floatUp {
+    from { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+    to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+  }
+
+  /* کارت اصلی */
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(255, 100, 160, 0.25);
+    text-align: center;
+    animation: fadeIn 0.7s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: #ff5aa5;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  p {
+    color: #444;
+    line-height: 2;
+    font-size: 16px;
+  }
+
+  .btn {
+    background: #ff7ebd;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 6px 18px rgba(255, 120, 170, 0.4);
+    transition: 0.2s;
+  }
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  img {
+    width: 80%;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page"></div>
+
+<script>
+/* تولید قلب‌های شناور */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+
+/* متن‌های صفحات */
+const pages = [
+  `<h1>سلام فرشته کوچولوم ✨</h1>
+   <p>یسری حرف‌ها بود که روم نمی‌شد مستقیم بگم… واسه همین گفتم اینجا آروم‌آروم بگم قشنگم 🩷</p>`,
+
+  `<h1>زیباترین هدیه دنیا 🌸</h1>
+   <p>تو قشنگترین و زیباترین هدیه دنیایی…  
+   میدونی که خیلی دوستت دارم؟  
+   تا ابد… هر اتفاقی هم که بیفته تهش به تو میرسم.  
+   <br><br>از اونجا که شیمی میخونم، می‌دونم ترکیبمون خیلی خوبه 😌🧪💗</p>`,
+
+  `<h1>نازترینِ من 💗</h1>
+   <p>تو قشنگ‌ترین و نازترین و گوگولی‌ترین  
+   و گودی‌گودی و خولِ منییییی 😭✨</p>`,
+
+  `<h1>تا ابد… ❤️</h1>
+   <p>هر ثانیه هم بهت بگم “دوستت دارم” بازم کمه…  
+   تو همه‌چیز منی و حتی از همه‌چیز بودن هم همه‌چیزتری.  
+   <br>خواستم بدونی خیلی باارزشی قشنگم… همین 🩷</p>`,
+
+  `<h1>یه چیزی برات دارم 🎁</h1>
+   <p>می‌خواستم اینو به عنوان عذرخواهی ازم قبول کنی…  
+   قول میدم بچه‌ی خوبی باشم برات و دیگه اذیتت نکنم.  
+   <br>اگه اجازه بدی اینو بندازم دور دستای قشنگت…  
+   و تا صبح قربونت برم 🥺💗</p>
+   <img src="gift.jpg" alt="هدیه">`
+];
+
+let index = 0;
+
+/* نمایش صفحه */
+function render() {
+  let button = "";
+
+  if (index < pages.length - 1) {
+    button = `<button class="btn" onclick="next()">بعدی</button>`;
+  } else {
+    button = `<button class="btn" onclick="finish()">پایان</button>`;
+  }
+
+  document.getElementById("page").innerHTML = pages[index] + button;
+}
+
+function next() {
+  if (index < pages.length - 1) index++;
+  render();
+}
+
+function finish() {
+  alert("تموم شد عشق من ❤️");
+}
+
+render();
+</script>
+
+</body>
+</html>
